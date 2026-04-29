@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXEL RUNNER — Jump or Die</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0e1a'/%3E%3Crect x='3' y='2' width='10' height='3' fill='%23ffd23f'/%3E%3Crect x='2' y='5' width='12' height='6' fill='%23ff3864'/%3E%3Crect x='4' y='12' width='3' height='3' fill='%23ffd23f'/%3E%3Crect x='9' y='12' width='3' height='3' fill='%23ffd23f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="crt-glow"></div>
+
+  <!-- =========== MENU SCREEN =========== -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-frame">
+      <div class="logo-wrap">
+        <h1 class="logo">
+          <span class="logo-line-1">PIXEL</span>
+          <span class="logo-line-2">RUNNER</span>
+        </h1>
+        <p class="tagline">// jump.dodge.survive //</p>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="pixel-btn primary" data-goto="select">▶ PLAY</button>
+        <button class="pixel-btn" data-goto="create">✎ CREATE HERO</button>
+        <button class="pixel-btn ghost" data-goto="howto">? HOW TO PLAY</button>
+      </div>
+
+      <div class="menu-hi">
+        HI-SCORE <span id="menu-hiscore">00000</span>
+      </div>
+
+      <div class="menu-footer">
+        <span class="blink">●</span> READY PLAYER ONE
+      </div>
+    </div>
+
+    <div class="floating-pixels">
+      <span class="fp" style="--x:10%;--d:0s">■</span>
+      <span class="fp" style="--x:25%;--d:1.2s">▲</span>
+      <span class="fp" style="--x:40%;--d:.4s">●</span>
+      <span class="fp" style="--x:60%;--d:2.1s">■</span>
+      <span class="fp" style="--x:75%;--d:.9s">◆</span>
+      <span class="fp" style="--x:90%;--d:1.7s">▲</span>
+    </div>
+  </section>
+
+  <!-- =========== CHARACTER SELECT =========== -->
+  <section id="screen-select" class="screen">
+    <header class="screen-header">
+      <button class="pixel-btn small" data-goto="menu">← BACK</button>
+      <h2 class="screen-title">SELECT YOUR HERO</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="character-grid" id="character-grid">
+      <!-- characters injected by JS -->
+    </div>
+
+    <div class="select-actions">
+      <button class="pixel-btn primary big" id="btn-start-game">▶ START RUN</button>
+    </div>
+  </section>
+
+  <!-- =========== CHARACTER CREATOR =========== -->
+  <section id="screen-create" class="screen">
+    <header class="screen-header">
+      <button class="pixel-btn small" data-goto="menu">← BACK</button>
+      <h2 class="screen-title">FORGE YOUR HERO</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="creator-layout">
+      <div class="creator-preview-col">
+        <div class="preview-stage">
+          <canvas id="creator-preview" width="160" height="220"></canvas>
+          <div class="preview-ground"></div>
+        </div>
+        <input type="text" id="hero-name" maxlength="10" placeholder="HERO NAME" class="pixel-input" />
+      </div>
+
+      <div class="creator-controls">
+        <div class="control-group">
+          <label class="control-label">SKIN</label>
+          <div class="color-palette" data-target="skin"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">HAIR</label>
+          <div class="color-palette" data-target="hair"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">TOP / SHIRT</label>
+          <div class="color-palette" data-target="top"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">BOTTOM</label>
+          <div class="color-palette" data-target="bottom"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">SHOES</label>
+          <div class="color-palette" data-target="shoes"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">ACCENT</label>
+          <div class="color-palette" data-target="accent"></div>
+        </div>
+        <div class="control-group">
+          <label class="control-label">BUILD</label>
+          <div class="shape-row" id="shape-row"></div>
+        </div>
+
+        <button class="pixel-btn primary big" id="btn-save-hero">✓ SAVE &amp; PLAY</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========== HOW TO PLAY =========== -->
+  <section id="screen-howto" class="screen">
+    <header class="screen-header">
+      <button class="pixel-btn small" data-goto="menu">← BACK</button>
+      <h2 class="screen-title">HOW TO PLAY</h2>
+      <div class="spacer"></div>
+    </header>
+
+    <div class="howto-card">
+      <div class="howto-row">
+        <div class="key-cap">SPACE</div>
+        <div class="howto-text">JUMP over cacti and rocks</div>
+      </div>
+      <div class="howto-row">
+        <div class="key-cap">↑</div>
+        <div class="howto-text">Also jumps. Hold for higher leaps.</div>
+      </div>
+      <div class="howto-row">
+        <div class="key-cap">↓</div>
+        <div class="howto-text">DUCK under flying birds</div>
+      </div>
+      <div class="howto-row">
+        <div class="key-cap">P</div>
+        <div class="howto-text">PAUSE the run</div>
+      </div>
+      <div class="howto-row">
+        <div class="key-cap">TAP</div>
+        <div class="howto-text">On mobile, tap screen to jump</div>
+      </div>
+      <p class="howto-note">// the longer you survive, the faster it gets //</p>
+    </div>
+  </section>
+
+  <!-- =========== GAME SCREEN =========== -->
+  <section id="screen-game" class="screen">
+    <div class="game-hud">
+      <div class="hud-left">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-value">00000</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-label">HI</span>
+        <span id="hud-hiscore" class="hud-value">00000</span>
+      </div>
+      <div class="hud-right">
+        <button class="pixel-btn small" id="btn-pause">II</button>
+        <button class="pixel-btn small" id="btn-quit">✕</button>
+      </div>
+    </div>
+
+    <div class="game-stage">
+      <canvas id="game-canvas" width="800" height="300"></canvas>
+
+      <div class="overlay" id="overlay-pause">
+        <div class="overlay-card">
+          <h3>PAUSED</h3>
+          <button class="pixel-btn primary" id="btn-resume">▶ RESUME</button>
+          <button class="pixel-btn" id="btn-pause-quit">EXIT</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-gameover">
+        <div class="overlay-card">
+          <h3 class="gameover-title">GAME OVER</h3>
+          <p class="gameover-score">SCORE <span id="final-score">0</span></p>
+          <p class="gameover-hi" id="new-hi-msg" style="display:none;">★ NEW HIGH SCORE ★</p>
+          <button class="pixel-btn primary" id="btn-retry">↻ RETRY</button>
+          <button class="pixel-btn" id="btn-go-menu">MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-controls">
+      <button class="mob-btn" id="mob-jump">JUMP ▲</button>
+      <button class="mob-btn" id="mob-duck">DUCK ▼</button>
+    </div>
+  </section>
+
+  <script src="js/characters.js"></script>
+  <script src="js/sprite.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
